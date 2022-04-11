@@ -1,8 +1,8 @@
 # TransportService
 
-## Queries
+## Queries (through broker)
 
-## Commands
+## Commands (through broker)
 * NewTransportReservation - command received through broker, which allows creating new reservation. The service validates the transport availability and responds asynchronously with the 'accepted' or 'rejected' event.
 * CancelTransportReservation - command received through broker, which cancels the reservation if it was already in accepted state. The places for such transport are restored to the pool of free places for transport.
 
@@ -14,11 +14,22 @@
 
 # TravelAgency
 
+## Queries (through broker)
+* Destinations - provides the list of all destinations for the trips.
+
+## Commands (through broker)
 
 ## Consumers
 * TransportViewContract - event created by TransportService with update containing information about available places for specific transport. This information is used to maintain the view for getting information about transports' availability.
 
-## Queries
-* Destinations - provides the list of all destinations for the trips.
+
+# WebAPI
+
+## Queries (through REST API)
+* Destinations - provides the list of all destinations for the trips. The action is performed by TravelAgency.
+
+## Command (through REST API)
+
 
 # TODO
+hotels and everything to final state
