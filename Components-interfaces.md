@@ -11,4 +11,11 @@
 * TransportReservationAccepted - asynchronous response for new reservation which informs that reservation was accepted, and the places in transport were reserved for it
 * TransportReservationRejected - asynchronous response for new reservation which informs that reservation could not be accepted because e.g. there were not enough free places in the requested transport
 
+
+# TravelAgency
+
+
+## Consumers
+* TransportViewContract - event created by TransportService with update containing information about available places for specific transport. This information is used to maintain the view for getting information about transports' availability.
+
 # TODO
