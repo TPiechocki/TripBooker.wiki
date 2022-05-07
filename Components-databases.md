@@ -7,6 +7,6 @@ Multiple databases collect data using event sourcing. Such databases are marked 
 
 ## Hotel service
 
-![Hotel Service DB Diagram](https://drive.google.com/file/d/1UmMWES59RNlcqusBqdPyM0LfsZrkTyJk/view?usp=sharing)
+The main two tables used by Hotel Servis are HotelOption and RoomOption. Those tables are connected with a one-to-many relationship. Each hotel has a number of rooms and each room is part of exactly one hotel. HotelOption contains information on the hotel itself such as the name, description, rating, whether the hotel offers all-inclusive service and the price modifier that is used to calculate prices. This table also holds information on which country is the hotel located in and what is the code of the closest airport.
 
 # TODO
