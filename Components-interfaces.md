@@ -1,4 +1,4 @@
-# TransportService
+# HotelService
 
 ## Queries (through a broker)
 
