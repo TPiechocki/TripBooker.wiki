@@ -1,27 +1,41 @@
 # TransportService
 
-## Queries (through broker)
+## Queries (through a broker)
 
-## Commands (through broker)
-* NewTransportReservation - command received through broker, which allows creating new reservation. The service validates the transport availability and responds asynchronously with the 'accepted' or 'rejected' event.
-* CancelTransportReservation - command received through broker, which cancels the reservation if it was already in 'Accepted' or 'Confirmed' state. The places for such transport are restored to the pool of free places for transport.
+## Commands (through a broker)
+* NewHotelReservation- command received through a broker, which allows creating a new reservation. The service validates the hotel availability and responds asynchronously with the 'accepted' or 'rejected' event.
+* CancelHotelReservation - command received through a broker, which cancels the reservation if it was already in the 'Accepted' or 'Confirmed' state. The rooms reserved for a given period are restored to the pool of free rooms in that period.
+* ConfirmHotelReservation - command received through a broker, which confirms the reservation if it is in the 'Accepted' state. 
 
 ## Publishing events
-* ManyTransportsViewContract - event to inform about change of the availability of multiple transports. It is published when new transport is created, or when the number of free seats have changed for the specific transport. It contains information about transport details such departure and destination, date of the transport, number of available places and current price. Such events can be consumed to create the view for getting the information about the available transports for querying with some acceptable delay to the real state.
+* HotelReservationAccepted - asynchronous response for new reservation which informs that reservation was accepted, and the required rooms in the specified hotel were reserved for a given period of time.
+* HotelReservationRejected - asynchronous response for new reservation which informs that reservation could not be accepted because e.g. there were not enough free rooms in the requested period of time.
+
+
+# TransportService
+
+## Queries (through a broker)
+
+## Commands (through a broker)
+* NewTransportReservation - command received through a broker, which allows creating a new reservation. The service validates the transport availability and responds asynchronously with the 'accepted' or 'rejected' event.
+* CancelTransportReservation - command received through a broker, which cancels the reservation if it was already in the 'Accepted' or 'Confirmed' state. The places for such transport are restored to the pool of free places for transport.
+* ConfirmTransportReservation - command received through a broker, which confirms the reservation if it is in the 'Accepted' state. 
+
+## Publishing events
 * TransportReservationAccepted - asynchronous response for new reservation which informs that reservation was accepted, and the places in transport were reserved for it.
 * TransportReservationRejected - asynchronous response for new reservation which informs that reservation could not be accepted because e.g. there were not enough free places in the requested transport.
 
 
 # TravelAgency
 
-## Queries (through broker)
+## Queries (through a broker)
 * Destinations - provides the list of all destinations for the trips.
 
-## Commands (through broker)
+## Commands (through a broker)
 * SubmitOrder - command forwarded from API which initiates the Order saga. Further details about the saga can be found on the wiki page about Sagas.
 
 ## Consumers
-* ManyTransportsViewContract - event created by TransportService with update containing information about available places for specific transports. This information is used to maintain the view for getting information about transports' availability.
+* ManyTransportsViewContract - an event created by TransportService with an update containing information about available places for specific transports. This information is used to maintain the view for getting information about transports' availability.
 
 
 # WebAPI
@@ -34,6 +48,5 @@
 
 
 # TODO
-hotels 
 payments
-everything to final state at the end of implementation
+everything to final state at the end of the implementation
