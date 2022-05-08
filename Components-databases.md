@@ -2,6 +2,7 @@
 
 ## Event databases
 Multiple databases collect data using event sourcing. Such databases are marked on schemas with **Model** at the end of their name and are represented thereby related business models. However, under the hood, they contain a common SQL table structure presented below. The types of events available for each event table will be described under the schemas with such tables.
+
 ![obraz](https://user-images.githubusercontent.com/47703657/167298656-69cd2f36-94cb-4c64-8a97-0be956bea9d9.png)
 
 
