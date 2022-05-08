@@ -9,4 +9,6 @@ Multiple databases collect data using event sourcing. Such databases are marked 
 
 The main two tables used by Hotel Servis are HotelOption and RoomOption. Those tables are connected with a one-to-many relationship. Each hotel has a number of rooms and each room is part of exactly one hotel. HotelOption contains information on the hotel itself such as the name, description, rating, whether the hotel offers all-inclusive service and the price modifier that is used to calculate prices. This table also holds information on which country is the hotel located in and what is the code of the closest airport. RoomOption holds the information on the type of room, hotel where the room is located and the price modifier which is used for price calculation.
 
-# TODO
+There are also event tables, in code represented as HotelOccupationModel and ReservationModel objects. These objects store details about specific reservations and occupation status of specific hotels.
+
+![obraz](https://user-images.githubusercontent.com/47703657/167298590-f05cf728-2c5e-4116-8b33-96532b39f683.png)
