@@ -30,6 +30,7 @@ For the successful flow of the saga, the following steps would be executed:
 10. Send `ConfirmTransportReservation` - sends confirm the event with the transport reservation id to change the status of the reservation into a confirmed state inside `TransportService`.
 10. Send `ConfirmTransportReservation` for return transport - analogical confirm the event with return transport reservation id.
 11. Send `ConfirmHotelReservation` - analogical event to confirm occupation of the hotel rooms, but it is naturally sent to `HotelsService` with hotel reservation id.
+12. Send `TourOperatorReport` - event with full data about the confirmed order to be received by TourOperator.
 
 After such actions, the order can be perceived as successfully completed and is in `Confirmed` state.
 
