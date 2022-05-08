@@ -3,38 +3,71 @@ It is a saga used to process the trip order. It starts with submitting the reser
 
 ## Saga steps
 For the successful flow of the saga, the following steps would be executed:
-1. SubmitOrder received - saga initiates after SubmitOrder event is received from the client.
-2. Send NewTransportReservation for first transport - sends event to TransportService to create the reservation for transport
-3. TransportReservationAccepted received for first transport - it confirms that there were available places, and they were reserved
-4. Send NewTransportReservation for return transport - sends analogical event to TransportService to reserve return transport
-5. TransportReservationAccepted received for return transport - return transport was reserved
-6. Send NewHotelReservation to reserve hotel rooms - performs reservation of the hotel by sending an event to HotelsService
-7. HotelReservationAccepted received - hotel rooms were reserved correctly
-8. Send RequestPayment to set up a payment for the order - send event to PaymentsService to inform payment service about the need to pay for the order including its price
-9. PaymentAccepted received - after succesful payment is done through the PaymentsService
-10. Send ConfirmTransportsReservations - sends confirm event with both transport ids to durably occupy the places in them after the payment
-11. Send ConfirmHotelReservation - analogical event to confirm occupation of the hotel rooms
-After such actions, the order can be perceived as successfully completed.
+1. `SubmitOrder` received - saga initiates after `SubmitOrder` event is received from the client, with all the details about the wanted reservation.
+2. Send `NewTransportReservation` for first transport - sends event to `TransportService` to create the reservation for transport. It will happen only if the client wants to reserve the transport, otherwise we skip to step 4.
+3. `TransportReservationAccepted` received for first transport - it confirms that there were available places, and that they were reserved on `TransportService` side.
+
+    a) When reservation is not possible, then `TransportReservationRejected` is received. In such case, saga transits to `Rejected` final state with proper `FailureMessage` set. No compensation have to be performed in this case.
+    b) Having transport reservation accepted, introduces the compensation step, which consists of sending the `CancelTransportReservation` event with reservation id received within `TransportReservationAccepted` event.
+
+4. Send `NewTransportReservation` for return transport - sends analogical event to `TransportService` to reserve return transport
+5. `TransportReservationAccepted` received for return transport - return transport was reserved successfully
+
+    a) Analogically, when reservation is not possible, then `TransportReservationRejected` is received. Saga then transits to `Rejected` final state with proper `FailureMessage` set. We compensate the saga with step, described in 3b.
+    b) New compensation step: send `CancelTransportReservation` event with return reservation id received within `TransportReservationAccepted` event.
+
+6. Send `NewHotelReservation` to reserve hotel rooms - performs reservation of the hotel by sending an event to `HotelsService`
+7. `HotelReservationAccepted` received - hotel rooms were reserved correctly
+
+    a) Alternatively, `HotelReservationRejected` is received, when the reservation was not possible. Saga then transits to `Rejected` final state with proper `FailureMessage` set. We compensate the saga with steps described in: 3b and 5b.
+    b) New compensation step: send `CancelHotelReservation` event with hotel reservation id received within `HotelReservationAccepted` event.
+
+8. Send `RequestPayment` to set up a payment for the order - send event to `PaymentsService` to inform payment service about the need to pay for the order, including its full price.
+9. `PaymentAccepted` received - after successful payment is done through the `PaymentsService`
+
+    a) Alternatively, `PaymentTimeout` is received from `PaymentsService`, when the user does not pay fir the order within one minute. Saga then transits to `Rejected` final state with proper `FailureMessage` set. We compensate the saga with steps described in: 3b, 5b and 7b.
+
+10. Send `ConfirmTransportReservation` - sends confirm event with transport reservation id to change the status of reservation into confirmed state inside `TransportService`.
+10. Send `ConfirmTransportReservation` for return transport - analogical confirm event with return transport reservation id.
+11. Send `ConfirmHotelReservation` - analogical event to confirm occupation of the hotel rooms, but it is naturally sent to `HotelsService` with hotel reservation id.
+
+After such actions, the order can be perceived as successfully completed and is in `Confirmed` state.
 
 
 ## Saga data model
 Saga state is fully described using the model with the following properties grouped by the moments when they are filled:
 
 ### Initially:
-* OrderId - id of the order created automatically
-* TransportId - id of the transport to be used to travel at the start of the trip
-* ReturnTransportId - id of the return transport
-* HotelId - id of the hotel to be used for the trip
+* OrderId - id of the order created automatically when the new order arrives
+* TransportId - id of the transport to be used to travel at the start of the trip, it is optional as the client can travel to hotel on his own
+* ReturnTransportId - id of the return transport, it is optional as the client can return from hotel on his own
+* HotelCode - unique code of the hotel to be used for the trip
+* HotelDays - list of ids of hotel days to reserve
 * number of people in specific age ranges, which sum is used to get the number of places for transport or hotel
     * NumberOfAdults
     * NumberOfChildrenUpTo18
     * NumberOfChildrenUpTo10
     * NumberOfChildrenUpTo3
+* number of rooms to reserve
+    * RoomsStudio
+    * RoomsSmall
+    * RoomsMedium
+    * RoomsLarge
+    * RoomsApartment
+* MealOption - type of board during the hotel stay - it can be no meals, or only breakfast or all-inclusive
+* DiscountCode - if correct, then the price will be reduced (e.g. `RSSW` code gives 10% discount)
 
 ### After first transport is reserved
-* TransportReservationId - id of the reservation which can be used e.g. to cancel the reservation
+* TransportReservationId - id of the reservation which can be used e.g. to cancel the reservation as a compensation
 * TransportPrice - price of the transport itself
 
 ### Analogically after return transport is reserved
 * ReturnTransportReservationId
 * ReturnTransportPrice
+
+### Analogically after successful hotel reservation
+* HotelReservationId
+* HotelPrice
+
+### Other
+* FailureMessage - indicates reason of rejected order, e.g. rejected transport reservation when there were not enough places
