@@ -15,3 +15,23 @@ The main two tables used by Hotel Servis are HotelOption and RoomOption. Those t
 There are also event tables, in code represented as HotelOccupationModel and ReservationModel objects. These objects store details about specific reservations and occupation status of specific hotels.
 
 ![obraz](https://user-images.githubusercontent.com/47703657/167298590-f05cf728-2c5e-4116-8b33-96532b39f683.png)
+
+
+## Transport service
+
+For transport, the main tables are TransportModel and TransportOption. They relate to each other - transport option provides static options for a specific transport instance. The TransportModel stores the information about the instance, so date of departure, available places and ticket price. It is linked to TransportOption through TransportOptionId. 
+
+ReservationModel has information about a specific reservation.
+
+![DatabaseSchemas-Transports drawio](https://user-images.githubusercontent.com/47703657/167298956-28b8db9f-68a7-44df-ba2c-ea053b22ca7e.png)
+
+
+
+## Payment service
+
+The payment service only uses one table. This is pretty straightforward, we need a price of the order and status of the payment.
+
+![obraz](https://user-images.githubusercontent.com/47703657/167298739-125e3d84-ab03-425b-adce-b55ba4889569.png)
+
+
+
