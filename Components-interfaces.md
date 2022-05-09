@@ -59,7 +59,7 @@
 
 ## Command (through broker)
 * NewPayment - receive information about the needed payment for order. The service persists such information in the database and waits for the user to do an actual payment.
-* PaymentCommand - received when user tries to pay for the order. As a result, payment may be accepted and rejected and its status is updated.
+* PaymentCommand - received when user tries to pay for the order. As a result, payment may be accepted and rejected and its status is updated. Command returns empty response after the payment status is changed to "InProgress".
 
 ## Query (through broker)
 * PaymentStatusQuery - is used by API to get the data about the payment. It includes status of the payment and the full price of the order.
