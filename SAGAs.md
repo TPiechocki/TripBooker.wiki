@@ -1,5 +1,5 @@
 # OrderSaga
-It is a saga used to process the trip order. It starts with submitting the reservation, continues with handling it and then closes successfully after positive payment.
+It is a saga used to process the trip order. It starts with submitting the reservation, continues with handling it and then closes successfully after positive payment. Data of the saga instances is stored inside MongoDB.
 
 ## Saga steps
 For the successful flow of the saga, the following steps would be executed:
