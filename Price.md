@@ -17,7 +17,7 @@ The price of the given room type is calculated using the formula:
 `BaseRoomPrice * PriceModifierOfHotel * PriceModifierOfRoomType` 
 
 ### Price of the Meals
-The price of the meals is calculated based on chosen meal option and the number and age of people taking part in the stay
+The price of the meals is calculated based on chosen meal option and the number and age of people taking part in the stay.
 
 There are 3 meal options available:
 * No meals
@@ -25,10 +25,12 @@ There are 3 meal options available:
 * All-inclusive
 
 The price for Continental Breakfast is calculated in the following way:
-`BaseBreakfeastPrice* PriceModifierOfHotel`
+`BaseBreakfeastPrice * PriceModifierOfHotel`
 
 Similarly price for all-inclusive meal option is calculated:
 `BaseAllInclusivePrice * PriceModifierOfHotel`
+
+'No meals' option is free. It means no meal at the hotel for people taking part in the stay.
 
 Adults pay the full price of the meal. For children from 10 to 18 years old, only 75% of the price is charged. For younger children, the price is half of the original.
 
