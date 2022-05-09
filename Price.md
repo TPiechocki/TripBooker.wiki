@@ -26,6 +26,7 @@ There are 3 meal options available:
 
 The price for Continental Breakfast is calculated in the following way:
 `BaseBreakfeastPrice* PriceModifierOfHotel`
+
 Similarly price for all-inclusive meal option is calculated:
 `BaseAllInclusivePrice * PriceModifierOfHotel`
 
