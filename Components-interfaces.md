@@ -5,7 +5,7 @@
 * CancelHotelReservation - command received, which cancels the reservation if it was already in the 'Accepted' or 'Confirmed' state. The rooms reserved for a given period are restored to the pool of free rooms in that period.
 * ConfirmHotelReservation - command received, which confirms the reservation if it is in the 'Accepted' state and transits it to 'Confirmed' state
 
-## Publishing events
+## Publishing events (through a broker)
 * HotelOccupationViewContract - contains information about the current state of the concrete day in the hotel for the views which allow querying such data. It includes information like hotel and its basic metadata, date, number of free rooms of different types, prices for rooms and other options.
 * HotelReservationAccepted - asynchronous response for new reservation which informs that reservation was accepted, and the required rooms in the specified hotel were reserved for a given period of time.
 * HotelReservationRejected - asynchronous response for new reservation which informs that reservation could not be accepted because e.g. there were not enough free rooms in the requested period of time.
@@ -18,7 +18,7 @@
 * CancelTransportReservation - command, which cancels the reservation if it was already in the 'Accepted' or 'Confirmed' state. The places for such transport are restored to the pool of free places for transport.
 * ConfirmTransportReservation - command, which confirms the reservation if it is in the 'Accepted' state and moves reservation to 'Confirmed' state. 
 
-## Publishing events
+## Publishing events (through a broker)
 * TransportViewContract - contains information about the current state of the concrete transport for the views which allow querying such data. It includes information like date, number of free seats, price, destination and departure location.
 * TransportReservationAccepted - asynchronous response for new reservation which informs that reservation was accepted, and the places in transport were reserved for it.
 * TransportReservationRejected - asynchronous response for new reservation which informs that reservation could not be accepted because e.g. there were not enough free places in the requested transport.
@@ -57,6 +57,12 @@
 
 # PaymentService
 
+## Command (through broker)
+* NewPayment - receive information about the needed payment for order. The service persists such information in the database and waits for the user to do an actual payment.
+* PaymentCommand - received when user tries to pay for the order. As a result, payment may be accepted and rejected and its status is updated.
+
+## Query (through broker)
+* PaymentStatusQuery - is used by API to get the data about the payment. It includes status of the payment and the full price of the order.
 
 # TourOperator
 
