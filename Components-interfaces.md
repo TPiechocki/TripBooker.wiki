@@ -68,6 +68,3 @@
 
 ## Consumers
 * TourOperatorReportConsumer - consumes TourOperatorReport events created at the end of OrderSaga and logs them.
-
-# TODO
-payments
