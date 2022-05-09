@@ -9,6 +9,7 @@ Type is the name of the event, while the data object of the event  serialized to
 
 
 # Service specific schemas
+The data is stored mainly in PostgreSQL, and if it is not specified differently it should be assumed that data is in SQL form.
 
 ## Hotel service
 
@@ -65,4 +66,9 @@ Events for PaymentModel:
 * PaymentInProgressEventData- changes status to "Timeout"
 
 
+## Travel agency
+This service in PostgreSQL only contain cached view tables available for fast querying of the data about hotels and transports.
 
+![travelagency](https://user-images.githubusercontent.com/45341062/167457455-2b1c87d9-b146-4c72-84c4-f5d48fbebac2.png)
+
+Also, the data of the saga instances is saved in MongoDB, but this data is described in detail in Saga page.
