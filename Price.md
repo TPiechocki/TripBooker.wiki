@@ -12,6 +12,7 @@ It is also worth to mention that children up to 3 years old age have free flight
 ## Price of a hotel stay
 The price of a hotel stay is the price of one day in the hotel multiplied by the number of days.
 The price of one day in the hotel can be divided into 2 subcomponents:
+
 * Price for the rooms
 * Price of the meals
 
@@ -31,6 +32,7 @@ Finally, `PriceModifierOfRoomType` is constant and different for different kind 
 The price of the meals is calculated based on chosen meal option and the number and age of people taking part in the stay.
 
 There are 3 meal options available:
+
 * No meals
 * Continental Breakfast
 * All-inclusive

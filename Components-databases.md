@@ -20,10 +20,12 @@ There are also event tables, in code represented as HotelModel and ReservationMo
 ![hotelsDB](https://user-images.githubusercontent.com/45341062/167453755-4150d853-4686-47a7-8c7a-8a336e9086f7.png)
 
 Events for HotelModel representation:
+
 * NewHotelDayEventData - defines all fields of business objects
 * OccupatonUpdateEvent - contains update of the available rooms as a delta number for each type of room, e.g. after some rooms are reserved
 
 Events for reservation representation:
+
 * NewReservationEventData - fills all business data about reservation and switches reservation to "New" status
 * ReservationAcceptedEventData - contains final price for the reservation and changes status to "Accepted"
 * ReservationCancelledEventData - changes status of the reservation to "Cancelled"
@@ -43,6 +45,7 @@ ReservationModel has information about a specific reservation of the single tran
 ![DatabaseSchemas1-Transports drawio](https://user-images.githubusercontent.com/45341062/167454636-4b00f197-9913-4780-9e10-d202512818b2.png)
 
 Events for TransportModel representation:
+
 * NewTransportEventData - defines all fields of business objects
 * TransportPlaceUpdateEvent- contains update of the available places as a delta number of seats, e.g. after reservation is made
 
@@ -59,6 +62,7 @@ There is also an additional table with temporal content to save timestamps for n
 ![DatabaseSchemas1-Payments drawio](https://user-images.githubusercontent.com/45341062/167456682-43500a11-4c47-43f4-a691-60a96d14e81e.png)
 
 Events for PaymentModel:
+
 * NewPaymentEventData - contains id and price and switches payment to "New" status
 * PaymentAcceptedEventData- changes status to "Accepted"
 * PaymentRejectedEventData- changes status to "Rejected"
